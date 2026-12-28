@@ -172,6 +172,80 @@ const TYPES := {
 		"desc": "半血后会退回井边的影子里。",
 		"flee_below_half": true,
 	},
+
+	"sporus": {
+		"name": "孢囊", "glyph": "p", "color": "#a8e06a",
+		"hp": 9, "atk": 3, "def": 0, "speed": 1, "xp": 3, "gold": 2,
+		"reach": 1, "ai": "erratic", "min_floor": 2,
+		"desc": "会慢慢鼓起来的孢子袋，靠近就炸。",
+	},
+	"bone_hound": {
+		"name": "骨犬", "glyph": "b", "color": "#e0dcc8",
+		"hp": 11, "atk": 4, "def": 0, "speed": 2, "xp": 5, "gold": 2,
+		"reach": 1, "ai": "chase", "min_floor": 3,
+		"desc": "只剩骨架的猎犬，跑得比岩蝠还稳。",
+	},
+	"mirror_knight": {
+		"name": "镜骑", "glyph": "K", "color": "#c7a6ff",
+		"hp": 22, "atk": 6, "def": 2, "speed": 1, "xp": 8, "gold": 5,
+		"reach": 1, "ai": "chase", "min_floor": 3,
+		"desc": "穿着镜面甲胄的骑士，防高胆大。",
+	},
+	"ash_wraith": {
+		"name": "灰魂", "glyph": "A", "color": "#bfb6ab",
+		"hp": 12, "atk": 5, "def": 0, "speed": 1, "xp": 6, "gold": 3,
+		"reach": 1, "ai": "erratic", "min_floor": 4,
+		"desc": "灰烬里游荡的旧魂，忽隐忽现。",
+	},
+	"ember_sprite": {
+		"name": "火星", "glyph": "E", "color": "#ffb45f",
+		"hp": 6, "atk": 3, "def": 0, "speed": 2, "xp": 4, "gold": 1,
+		"reach": 1, "ai": "erratic", "min_floor": 4,
+		"desc": "蹦来蹦去的一小点火，很快但很脆。",
+	},
+	"chain_guard": {
+		"name": "链卫", "glyph": "C", "color": "#9aa7b8",
+		"hp": 18, "atk": 6, "def": 1, "speed": 1, "xp": 8, "gold": 5,
+		"reach": 1, "ai": "guard", "min_floor": 5,
+		"desc": "守着锁链的卫兵，你不靠近它就不动。",
+	},
+	"well_serpent": {
+		"name": "井蛇", "glyph": "s", "color": "#4fd1c5",
+		"hp": 14, "atk": 5, "def": 0, "speed": 1, "xp": 7, "gold": 4,
+		"reach": 3, "ai": "ranged", "min_floor": 5,
+		"desc": "盘在井壁上的蛇，会远距离吐信。",
+	},
+	"deep_crawler": {
+		"name": "深爬", "glyph": "c", "color": "#8d7b68",
+		"hp": 16, "atk": 6, "def": 1, "speed": 1, "xp": 8, "gold": 4,
+		"reach": 1, "ai": "chase", "min_floor": 6,
+		"desc": "从更深的地方爬上来的虫子，甲比锈卒厚。",
+	},
+	"shadow_priest": {
+		"name": "影祭", "glyph": "F", "color": "#7a6bd6",
+		"hp": 15, "atk": 5, "def": 0, "speed": 1, "xp": 9, "gold": 5,
+		"reach": 4, "ai": "ranged", "min_floor": 6,
+		"desc": "在暗处念词的影子，隔着四格放冷箭。",
+	},
+	"lantern_thief": {
+		"name": "偷灯贼", "glyph": "T", "color": "#ffd166",
+		"hp": 10, "atk": 4, "def": 0, "speed": 1, "xp": 6, "gold": 8,
+		"reach": 1, "ai": "skirmish", "min_floor": 3,
+		"desc": "专偷灯油的小贼，半血就跑。",
+		"flee_below_half": true,
+	},
+	"gate_keeper": {
+		"name": "守门人", "glyph": "H", "color": "#d9c9a3",
+		"hp": 26, "atk": 8, "def": 2, "speed": 1, "xp": 10, "gold": 6,
+		"reach": 1, "ai": "guard", "min_floor": 6,
+		"desc": "王座前的最后一班岗，站得笔直。",
+	},
+	"ash_scribe": {
+		"name": "灰书记", "glyph": "Y", "color": "#c7b899",
+		"hp": 9, "atk": 3, "def": 0, "speed": 1, "xp": 4, "gold": 4,
+		"reach": 2, "ai": "skirmish", "min_floor": 4,
+		"desc": "抱着一卷烧黑的纸，被打就躲，躲完又回来。",
+	},
 }
 
 static func get_type(id: String) -> Dictionary:

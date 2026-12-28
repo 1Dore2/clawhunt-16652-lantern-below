@@ -14,6 +14,15 @@ const QUESTS := [
 	{"id": "q_skills_3", "title": "灯的三次呼吸", "stat": "skills_used", "target": 3},
 	{"id": "q_gold_50", "title": "拾够灯油钱", "stat": "gold_earned", "target": 50},
 	{"id": "q_damage_100", "title": "一寸一寸", "stat": "damage_dealt", "target": 100},
+	{"id": "q_kill_20", "title": "猎灯者", "stat": "kills", "target": 20},
+	{"id": "q_kill_30", "title": "更深的名声", "stat": "kills", "target": 30},
+	{"id": "q_skill_8", "title": "八次呼吸", "stat": "skills_used", "target": 8},
+	{"id": "q_skill_15", "title": "灯的手艺", "stat": "skills_used", "target": 15},
+	{"id": "q_items_10", "title": "十件旧物", "stat": "items_used", "target": 10},
+	{"id": "q_gold_120", "title": "一整袋", "stat": "gold_earned", "target": 120},
+	{"id": "q_dmg_200", "title": "两百点", "stat": "damage_dealt", "target": 200},
+	{"id": "q_dmg_400", "title": "四百点", "stat": "damage_dealt", "target": 400},
+	{"id": "q_floor_7", "title": "深井", "stat": "floors_cleared", "target": 6},
 ]
 
 static func all() -> Array:

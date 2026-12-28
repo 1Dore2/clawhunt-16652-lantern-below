@@ -85,6 +85,67 @@ const ITEMS := {
 		"effect": "none", "amount": 0, "value": 30,
 		"desc": "灯芯之主燃尽后的灰。",
 	},
+
+	"potion_mega": {
+		"name": "灯油大瓶", "kind": "consumable", "glyph": "+", "color": "#d0ffe0",
+		"effect": "heal", "amount": 40, "value": 16,
+		"desc": "恢复 40 点生命。",
+	},
+	"energy_flask": {
+		"name": "满盏灯油", "kind": "consumable", "glyph": "*", "color": "#ffe08a",
+		"effect": "energy", "amount": 4, "value": 14,
+		"desc": "立刻获得 4 点能量。",
+	},
+	"big_bomb": {
+		"name": "大烛火瓶", "kind": "consumable", "glyph": "f", "color": "#ff7a4d",
+		"effect": "damage_adjacent", "amount": 14, "value": 14,
+		"desc": "对相邻所有敌人造成 14 点伤害并点燃。",
+	},
+	"flash_bomb": {
+		"name": "闪爆弹", "kind": "consumable", "glyph": "o", "color": "#fff3c4",
+		"effect": "stun_adjacent", "amount": 3, "value": 12,
+		"desc": "眩晕相邻敌人 3 回合。",
+	},
+	"weapon_shard_big": {
+		"name": "锐片·大", "kind": "equipment", "glyph": "/", "color": "#ffb45f",
+		"effect": "atk_up", "amount": 2, "value": 20,
+		"desc": "攻击 +2（永久）。",
+	},
+	"shield_plate_big": {
+		"name": "护板·大", "kind": "equipment", "glyph": "]", "color": "#8fd3ff",
+		"effect": "def_up", "amount": 2, "value": 20,
+		"desc": "防御 +2（永久）。",
+	},
+	"lantern_oil_big": {
+		"name": "灯油·满", "kind": "equipment", "glyph": "%", "color": "#ffd166",
+		"effect": "max_energy_up", "amount": 2, "value": 22,
+		"desc": "能量上限 +2（永久）。",
+	},
+	"heart_lantern_big": {
+		"name": "心灯·大", "kind": "equipment", "glyph": "&", "color": "#ff8fa3",
+		"effect": "max_hp_up", "amount": 20, "value": 22,
+		"desc": "生命上限 +20 并回复 20 点。",
+	},
+	"gold_idol": {
+		"name": "小金像", "kind": "valuable", "glyph": "o", "color": "#ffd166",
+		"effect": "none", "amount": 0, "value": 25,
+		"desc": "不知道拜的是谁。",
+	},
+	"ruby": {
+		"name": "红石", "kind": "valuable", "glyph": "o", "color": "#ff6b6b",
+		"effect": "none", "amount": 0, "value": 22,
+		"desc": "在灯下会发热的石头。",
+	},
+	"amber": {
+		"name": "琥珀", "kind": "valuable", "glyph": "o", "color": "#ffb45f",
+		"effect": "none", "amount": 0, "value": 18,
+		"desc": "里面封着一只很小的蛾。",
+	},
+	"ink_stone": {
+		"name": "墨石", "kind": "valuable", "glyph": "o", "color": "#7a6bd6",
+		"effect": "none", "amount": 0, "value": 24,
+		"desc": "写过的字会慢慢浮出来。",
+	},
 }
 
 static func get_item(id: String) -> Dictionary:
