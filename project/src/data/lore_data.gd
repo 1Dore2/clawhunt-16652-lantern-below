@@ -1,0 +1,105 @@
+class_name LoreData
+extends RefCounted
+
+## Collectible lore entries ("灯下残卷") shown in the codex panel.
+## Each entry has an id, a title, a floor where it can be found and a body.
+
+const ENTRIES := [
+	{
+		"id": "lore_01", "title": "残卷·序", "floor": 1,
+		"body": "灯不是用来照路的。灯是用来数人的。每下一层，灯就少照一个人。",
+	},
+	{
+		"id": "lore_02", "title": "关于灯油", "floor": 1,
+		"body": "灯油是提灯者的年岁炼的。味道很淡，像旧木头。",
+	},
+	{
+		"id": "lore_03", "title": "门厅记", "floor": 1,
+		"body": "潮汐门厅原本是排水口。后来水退了，留下满地的潮泥。",
+	},
+	{
+		"id": "lore_04", "title": "锈径", "floor": 2,
+		"body": "铁锈会顺着伤口爬。锈卒的甲就是这么长出来的。",
+	},
+	{
+		"id": "lore_05", "title": "拾荒者手记", "floor": 2,
+		"body": "第三层往下的岔路，左边那条通向镜子，右边那条通向灰。",
+	},
+	{
+		"id": "lore_06", "title": "锈卒的歌", "floor": 2,
+		"body": "「灯在前，锈在后；一步不动，铁也会老。」",
+	},
+	{
+		"id": "lore_07", "title": "镜厅的规矩", "floor": 3,
+		"body": "镜子里的人先动，你才能动。所以进镜厅之前，要先站定。",
+	},
+	{
+		"id": "lore_08", "title": "镜偶", "floor": 3,
+		"body": "镜偶用碎镜片作箭。它打不中背过身去的人。",
+	},
+	{
+		"id": "lore_09", "title": "伪箱", "floor": 3,
+		"body": "镜厅的箱子半数会呼吸。别伸手，先用灯照。",
+	},
+	{
+		"id": "lore_10", "title": "灰烬回廊", "floor": 4,
+		"body": "灰烬回廊的地毯一直在发热，是下面那层的灯芯透上来的。",
+	},
+	{
+		"id": "lore_11", "title": "魔像", "floor": 4,
+		"body": "魔像每两息才动一次。打架的时候，数它的呼吸。",
+	},
+	{
+		"id": "lore_12", "title": "烛台哨兵", "floor": 4,
+		"body": "哨兵不会追人。它只是把路口照亮，让别的影子看见你。",
+	},
+	{
+		"id": "lore_13", "title": "无名井", "floor": 5,
+		"body": "井口没有名字。有人试过刻字，第二天字就没了。",
+	},
+	{
+		"id": "lore_14", "title": "守井者", "floor": 5,
+		"body": "守井者不是石头。它是井口养大的一圈影子，睡了很久。",
+	},
+	{
+		"id": "lore_15", "title": "灯影", "floor": 5,
+		"body": "灯影打到一半会逃。它不是害怕，是回去换一盏灯。",
+	},
+	{
+		"id": "lore_16", "title": "灯芯王座", "floor": 6,
+		"body": "王座上的不是人。是灯芯烧了太久，长出的一个形状。",
+	},
+	{
+		"id": "lore_17", "title": "最后的字", "floor": 6,
+		"body": "「若有人提着我的灯走到这里——请替我把灯放下，然后走开。」",
+	},
+	{
+		"id": "lore_18", "title": "后记", "floor": 6,
+		"body": "提灯者出井之后，井口的水位涨了一寸。没有人注意到。",
+	},
+]
+
+static func all() -> Array:
+	return ENTRIES
+
+static func count() -> int:
+	return ENTRIES.size()
+
+static func by_floor(floor_index: int) -> Array:
+	var out: Array = []
+	for entry in ENTRIES:
+		if int(entry.get("floor", 0)) == floor_index:
+			out.append(entry)
+	return out
+
+static func get_entry(entry_id: String) -> Dictionary:
+	for entry in ENTRIES:
+		if String(entry.get("id", "")) == entry_id:
+			return entry
+	return {}
+
+static func ids() -> Array:
+	var out: Array = []
+	for entry in ENTRIES:
+		out.append(String(entry.get("id", "")))
+	return out
