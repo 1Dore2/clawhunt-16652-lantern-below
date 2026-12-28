@@ -41,6 +41,7 @@ func _run() -> void:
 	align_rows.append("0,0,start,state.jsonl#%d,%s,%s" % [state_lines.size(), gs.floor_state.scene_id, commit_short])
 
 	var frame := 0
+	input_lines.append({"frame": 0, "t_ms": 0, "action": {"type": "start"}})
 	while gs.state == "playing" and frame < max_steps:
 		var action: Dictionary = bot.next_action()
 		screen.apply_action(action)
