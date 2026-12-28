@@ -23,7 +23,7 @@
 | `trajectory` | string | `traj-0001` / `traj-0002` |
 | `t_ms` | int | 该帧的时间戳（毫秒），frame×1000/30 取整，单调不减 |
 | `frame` | int | 帧号，0 起连续；与 video.mp4 的第 frame 帧一致（30 fps） |
-| `input_event` | string | 该帧的操作，如 `move(0/-1)`、`skill:burst`、`use_item:potion_small`、`wait`、`start` |
+| `input_event` | string | 该帧的操作，如 `move(0/-1)`、`skill:burst`、`item:potion_small`、`wait`、`start` |
 | `state_snapshot` | string | `traj-000N/state.jsonl#行号`（1 起）——同帧的状态快照 |
 | `scene_id` | string | 该帧所在场景：`level_01` … `level_06` |
 | `commit` | string | 该轨迹录制时的源码 commit |
@@ -32,7 +32,7 @@
 
 ### 2.2 `input.jsonl`
 
-`{"frame": int, "t_ms": int, "action": {"type": "move|wait|skill|use_item|interact", ...}}`
+`{"frame": int, "t_ms": int, "action": {"type": "start|move|wait|skill|use_item|interact", ...}}`（frame 0 为 `{"type":"start"}`）
 
 ### 2.3 `state.jsonl`
 

@@ -107,6 +107,8 @@ def main():
         fc = rec.get("fix_commit") or ""
         if fc and not git_has(root, fc):
             errors.append("%s: fix_commit not found: %s" % (bid, fc))
+        if fc and not scene_at_commit(root, fc, rec.get("scene_id")):
+            errors.append("%s: scene file not present at fix_commit %s" % (bid, fc))
         print("%s commit=%s scene=%s fixed=%s %s" % (bid, rec.get("commit"), rec.get("scene_id"),
                                                      rec.get("fixed"), "resolved"))
 

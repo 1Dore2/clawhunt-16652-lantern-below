@@ -1,3 +1,4 @@
+{"action":{"type":"start"},"frame":0,"t_ms":0}
 {"action":{"dir":[0,-1],"type":"move"},"frame":1,"t_ms":33}
 {"action":{"dir":[1,0],"type":"move"},"frame":2,"t_ms":67}
 {"action":{"dir":[1,0],"type":"move"},"frame":3,"t_ms":100}
