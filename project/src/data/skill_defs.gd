@@ -65,3 +65,16 @@ static func by_key(key_number: int) -> String:
 		if int(SKILLS[id].get("key", 0)) == key_number:
 			return id
 	return ""
+
+static func mastery_level(uses: int) -> int:
+	## 1 at 0-4 uses, 2 at 5-9, 3 at 10+.
+	return clampi(1 + uses / 5, 1, 3)
+
+static func mastery_label(level: int) -> String:
+	match level:
+		3:
+			return "III"
+		2:
+			return "II"
+		_:
+			return "I"

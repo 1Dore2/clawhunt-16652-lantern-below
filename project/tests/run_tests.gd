@@ -34,6 +34,7 @@ func _init() -> void:
 	_test_codex()
 	_test_events_blessings()
 	_test_enemy_skills()
+	_test_skill_mastery()
 	_test_save_roundtrip()
 	_test_determinism()
 	_test_deep_floors()
@@ -442,3 +443,19 @@ func _test_deep_floors() -> void:
 	eq(gs.state, "playing", "continue_deep resumes playing")
 	eq(gs.floor_index, 7, "continue_deep goes to floor 7")
 	check(not gs.continue_deep(), "continue_deep refused unless victory")
+
+func _test_skill_mastery() -> void:
+	eq(SkillDefs.mastery_level(0), 1, "mastery 0 uses")
+	eq(SkillDefs.mastery_level(4), 1, "mastery 4 uses")
+	eq(SkillDefs.mastery_level(5), 2, "mastery 5 uses")
+	eq(SkillDefs.mastery_level(10), 3, "mastery 10 uses")
+	eq(SkillDefs.mastery_label(3), "III", "mastery label")
+	var gs := _fresh_state()
+	gs.floor_state.enemies.clear()
+	gs.floor_state.enemies.append({"uid": 71, "type": "slime", "pos": gs.player_pos + Vector2i(1, 0),
+		"hp": 40, "max_hp": 40, "stun": 0, "turns_alive": 0, "acted_once": false})
+	gs.energy = 5
+	gs.skill_uses["burst"] = 5
+	CombatSystem.use_skill(gs, "burst")
+	eq(int(gs.floor_state.enemies[0].get("hp", 0)), 40 - 12, "mastery II burst deals 12")
+	eq(int(gs.skill_uses.get("burst", 0)), 6, "skill use counted")

@@ -27,6 +27,7 @@ var shield: int = 0
 
 var inventory: Array = []
 var cooldowns: Dictionary = {}
+var skill_uses: Dictionary = {}
 var messages: Array = []
 var events: Array = []
 var stats: Dictionary = {}
@@ -54,6 +55,7 @@ func new_game(p_seed: int) -> void:
 	facing = Vector2i(0, 1)
 	inventory = ["potion_small"]
 	cooldowns = {}
+	skill_uses = {}
 	messages = []
 	events = []
 	stats = {
@@ -347,6 +349,7 @@ func to_dict() -> Dictionary:
 		},
 		"inventory": inventory.duplicate(),
 		"cooldowns": cooldowns.duplicate(),
+		"skill_uses": skill_uses.duplicate(),
 		"messages": messages.slice(maxi(0, messages.size() - 20)),
 		"stats": stats.duplicate(),
 		"lore_found": lore_found.duplicate(),
@@ -394,6 +397,10 @@ func from_dict(data: Dictionary) -> void:
 	var cd: Dictionary = data.get("cooldowns", {})
 	for key in cd:
 		cooldowns[String(key)] = int(cd[key])
+	skill_uses = {}
+	var su: Dictionary = data.get("skill_uses", {})
+	for key in su:
+		skill_uses[String(key)] = int(su[key])
 	messages = []
 	for line in data.get("messages", []):
 		messages.append(String(line))

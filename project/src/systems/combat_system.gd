@@ -88,17 +88,20 @@ static func use_skill(gs, skill_id: String) -> bool:
 	gs.energy = int(gs.energy) - cost
 	gs.cooldowns[skill_id] = SkillDefs.cooldown(skill_id)
 	gs.stats["skills_used"] = int(gs.stats.get("skills_used", 0)) + 1
-	gs.add_event({"type": "skill", "id": skill_id})
+	var uses_before: int = int(gs.skill_uses.get(skill_id, 0))
+	var mastery: int = SkillDefs.mastery_level(uses_before)
+	gs.skill_uses[skill_id] = uses_before + 1
+	gs.add_event({"type": "skill", "id": skill_id, "mastery": mastery})
 	match skill_id:
 		"dash":
 			_skill_dash(gs)
 		"burst":
-			_skill_burst(gs)
+			_skill_burst(gs, 9 + 3 * (mastery - 1))
 		"ward":
-			gs.shield = int(gs.shield) + 6
-			gs.add_event({"type": "shield_gain", "amount": 6})
+			gs.shield = int(gs.shield) + 6 + 3 * (mastery - 1)
+			gs.add_event({"type": "shield_gain", "amount": int(gs.shield)})
 		"flare":
-			_skill_flare(gs)
+			_skill_flare(gs, mastery)
 	return true
 
 static func _skill_dash(gs) -> void:
@@ -126,23 +129,23 @@ static func _skill_dash(gs) -> void:
 		gs.add_event({"type": "move", "to": [pos.x, pos.y]})
 		gs.apply_tile_effect(pos)
 
-static func _skill_burst(gs) -> void:
+static func _skill_burst(gs, damage: int = 9) -> void:
 	var targets: Array = []
 	for enemy in gs.floor_state.enemies:
 		var d: int = GameGrid.chebyshev(enemy.get("pos", Vector2i.ZERO), gs.player_pos)
 		if d <= 1:
 			targets.append(enemy)
 	for enemy in targets:
-		damage_enemy(gs, enemy, 9, "burst")
+		damage_enemy(gs, enemy, damage, "burst")
 
-static func _skill_flare(gs) -> void:
+static func _skill_flare(gs, mastery: int = 1) -> void:
 	gs.floor_state.revealed = true
 	var targets: Array = []
 	for enemy in gs.floor_state.enemies:
 		if GameGrid.manhattan(enemy.get("pos", Vector2i.ZERO), gs.player_pos) <= 2:
 			targets.append(enemy)
 	for enemy in targets:
-		enemy["stun"] = int(enemy.get("stun", 0)) + 1
+		enemy["stun"] = int(enemy.get("stun", 0)) + mastery
 	gs.add_event({"type": "flare", "stunned": targets.size()})
 
 static func use_item(gs, item_id: String) -> bool:
