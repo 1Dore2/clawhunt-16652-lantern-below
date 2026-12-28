@@ -143,6 +143,7 @@ func _descend() -> void:
 	load_floor(next_index)
 	_skip_advance = true
 	add_message("走下了楼梯。")
+	BlessingSystem.grant(self)
 
 func apply_tile_effect(pos: Vector2i) -> void:
 	var tile: int = floor_state.tile_at(pos)
@@ -243,6 +244,8 @@ func _advance_world() -> void:
 	shield = 0
 	if state == "playing":
 		SpawnerSystem.tick(self)
+	if state == "playing":
+		EventSystem.tick(self)
 
 func stair_unlocked() -> bool:
 	return floor_state.enemies.size() == 0 and floor_state.stair_pos.x >= 0

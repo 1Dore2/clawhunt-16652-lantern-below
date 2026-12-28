@@ -147,6 +147,13 @@ func _handle_event(ev: Dictionary) -> void:
 			_play("boss")
 		"use_item":
 			_play("pickup")
+		"floor_event":
+			_play("select")
+		"blessing":
+			_play("level_up")
+			world_view.add_floater("灯愿", _cell_world(gs.player_pos) + Vector2(0, -20), Color("#ffd166"), 16)
+		"lantern_spawn":
+			world_view.add_flash(_vec_to_world(ev.get("pos", [0, 0])), Color("#ffd166"), 18.0)
 		"wait":
 			pass
 		_:

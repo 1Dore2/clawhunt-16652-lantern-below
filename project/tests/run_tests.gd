@@ -32,6 +32,7 @@ func _init() -> void:
 	_test_spawner()
 	_test_quests_achievements()
 	_test_codex()
+	_test_events_blessings()
 	_test_save_roundtrip()
 	_test_determinism()
 	print("TESTS passed=%d failed=%d" % [_passed, _failed])
@@ -318,6 +319,32 @@ func _test_codex() -> void:
 	eq(entries.size(), LoreData.count(), "all lore entries listed")
 	check(LoreData.by_floor(2).size() >= 1, "lore floor 2 exists")
 	check(LoreData.get_entry("lore_01").size() > 0, "get_entry works")
+
+func _test_events_blessings() -> void:
+	var gs := _fresh_state()
+	gs.hp = 30
+	EventSystem.apply(gs, {"id": "t", "title": "t", "text": "t", "effect": "heal", "amount": 6})
+	eq(gs.hp, 36, "heal event")
+	EventSystem.apply(gs, {"id": "t", "title": "t", "text": "t", "effect": "gold", "amount": 5})
+	eq(gs.gold, 5, "gold event")
+	EventSystem.apply(gs, {"id": "t", "title": "t", "text": "t", "effect": "energy", "amount": 2})
+	eq(gs.energy, 5, "energy event")
+	EventSystem.apply(gs, {"id": "t", "title": "t", "text": "t", "effect": "reveal", "amount": 0})
+	check(gs.floor_state.revealed, "reveal event")
+	var before_hp := gs.hp
+	EventSystem.apply(gs, {"id": "t", "title": "t", "text": "t", "effect": "hurt", "amount": 4})
+	eq(gs.hp, before_hp - 4, "hurt event damages hp")
+	gs.floor_turn = 0
+	eq(EventSystem.tick(gs).size(), 0, "event tick idle at turn 0")
+	gs.floor_turn = EventSystem.INTERVAL
+	check(EventSystem.tick(gs).size() > 0, "event fires on interval")
+	# blessings
+	var attack_before := gs.attack
+	var pick := BlessingSystem.grant(gs)
+	check(pick.size() > 0, "blessing returns data")
+	check(gs.attack >= attack_before, "blessing does not reduce attack")
+	eq(EventData.all().size() >= 8, true, "event table size")
+	eq(BlessingData.all().size() >= 4, true, "blessing table size")
 
 func _test_save_roundtrip() -> void:
 	var gs := _fresh_state(777)
