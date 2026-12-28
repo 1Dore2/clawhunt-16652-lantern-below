@@ -131,6 +131,47 @@ const TYPES := {
 		"desc": "六层的尽头。每三回合喷一圈烛火。",
 		"boss": true,
 	},
+	"moth": {
+		"name": "灯蛾",
+		"glyph": "m",
+		"color": "#f6e7a8",
+		"hp": 5, "atk": 2, "def": 0, "speed": 2, "xp": 3, "gold": 1,
+		"reach": 1, "ai": "erratic", "min_floor": 2,
+		"desc": "扑火的蛾子。快、轻，烦人。",
+	},
+	"brute": {
+		"name": "锈墩",
+		"glyph": "B",
+		"color": "#c98f5a",
+		"hp": 20, "atk": 6, "def": 1, "speed": 1, "xp": 7, "gold": 4,
+		"reach": 1, "ai": "chase", "min_floor": 3,
+		"desc": "锈径里长胖的守卫。走得直，打得重。",
+	},
+	"spitter": {
+		"name": "吐镜者",
+		"glyph": "p",
+		"color": "#b892ff",
+		"hp": 10, "atk": 4, "def": 0, "speed": 1, "xp": 6, "gold": 3,
+		"reach": 3, "ai": "ranged", "min_floor": 4,
+		"desc": "三格之内会往你身上吐碎镜片。",
+	},
+	"ember_hound": {
+		"name": "余烬犬",
+		"glyph": "d",
+		"color": "#ff7a4d",
+		"hp": 12, "atk": 5, "def": 0, "speed": 2, "xp": 8, "gold": 4,
+		"reach": 1, "ai": "chase", "min_floor": 4,
+		"desc": "灰烬回廊的看门狗，一次扑两下。",
+	},
+	"shade_hound": {
+		"name": "井影犬",
+		"glyph": "D",
+		"color": "#6b8cff",
+		"hp": 14, "atk": 6, "def": 1, "speed": 1, "xp": 9, "gold": 5,
+		"reach": 1, "ai": "skirmish", "min_floor": 5,
+		"desc": "半血后会退回井边的影子里。",
+		"flee_below_half": true,
+	},
 }
 
 static func get_type(id: String) -> Dictionary:
