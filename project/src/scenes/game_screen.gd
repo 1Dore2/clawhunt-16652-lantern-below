@@ -143,6 +143,9 @@ func _handle_event(ev: Dictionary) -> void:
 		"boss_burst":
 			world_view.add_shake(0.25)
 			_play("boss")
+		"enemy_skill":
+			_play("skill")
+			world_view.add_shake(0.12)
 		"mimic_wake":
 			_play("boss")
 		"use_item":

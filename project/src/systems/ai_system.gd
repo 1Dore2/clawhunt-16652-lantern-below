@@ -20,6 +20,7 @@ static func _act_enemy(gs, enemy: Dictionary) -> void:
 	if stun > 0:
 		enemy["stun"] = stun - 1
 		return
+	enemy["skill_cd"] = maxi(0, int(enemy.get("skill_cd", 0)) - 1)
 	if bool(type_def.get("slow", false)):
 		if int(enemy["turns_alive"]) % 2 == 1:
 			return
@@ -32,6 +33,8 @@ static func _act_enemy(gs, enemy: Dictionary) -> void:
 		_one_action(gs, enemy, type_def)
 
 static func _one_action(gs, enemy: Dictionary, type_def: Dictionary) -> void:
+	if EnemySkillSystem.try_use(gs, enemy, type_def):
+		return
 	var ai := String(type_def.get("ai", "chase"))
 	var reach: int = int(type_def.get("reach", 1))
 	var pos: Vector2i = enemy.get("pos", Vector2i.ZERO)

@@ -33,6 +33,7 @@ func _init() -> void:
 	_test_quests_achievements()
 	_test_codex()
 	_test_events_blessings()
+	_test_enemy_skills()
 	_test_save_roundtrip()
 	_test_determinism()
 	_test_deep_floors()
@@ -346,6 +347,30 @@ func _test_events_blessings() -> void:
 	check(gs.attack >= attack_before, "blessing does not reduce attack")
 	eq(EventData.all().size() >= 8, true, "event table size")
 	eq(BlessingData.all().size() >= 4, true, "blessing table size")
+
+func _test_enemy_skills() -> void:
+	var gs := _fresh_state()
+	gs.floor_state.enemies.clear()
+	var enemy := {"uid": 55, "type": "skeleton", "pos": gs.player_pos + Vector2i(1, 0),
+		"hp": 14, "max_hp": 14, "stun": 0, "turns_alive": 0, "acted_once": false, "skill_cd": 0}
+	gs.floor_state.enemies.append(enemy)
+	var hp0 := gs.hp
+	check(EnemySkillSystem.try_use(gs, enemy, EnemyTypes.get_type("skeleton")), "skeleton uses quake")
+	eq(gs.hp, hp0 - 6, "quake deals 6 damage")
+	eq(int(enemy.get("skill_cd", 0)), 5, "quake sets cooldown")
+	check(not EnemySkillSystem.try_use(gs, enemy, EnemyTypes.get_type("skeleton")), "cooldown blocks reuse")
+	var ghost := {"uid": 56, "type": "ghost", "pos": gs.player_pos + Vector2i(1, 0),
+		"hp": 5, "max_hp": 10, "stun": 0, "turns_alive": 0, "acted_once": false, "skill_cd": 0}
+	gs.floor_state.enemies.append(ghost)
+	var before := int(ghost.get("hp", 0))
+	check(EnemySkillSystem.try_use(gs, ghost, EnemyTypes.get_type("ghost")), "ghost drains")
+	eq(int(ghost.get("hp", 0)), before + 4, "drain heals the enemy")
+	var far := {"uid": 57, "type": "skeleton", "pos": gs.player_pos + Vector2i(6, 0),
+		"hp": 14, "max_hp": 14, "stun": 0, "turns_alive": 0, "acted_once": false, "skill_cd": 0}
+	check(not EnemySkillSystem.try_use(gs, far, EnemyTypes.get_type("skeleton")), "out of reach rejected")
+	check(EnemySkillData.all().size() >= 8, "skill table size")
+	check(EnemySkillData.skill_for("skeleton") == "quake", "skill mapping")
+	check(EnemySkillData.skill_for("slime") == "", "no skill for slime")
 
 func _test_save_roundtrip() -> void:
 	var gs := _fresh_state(777)

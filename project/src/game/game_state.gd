@@ -316,6 +316,7 @@ func to_dict() -> Dictionary:
 			"acted_once": bool(enemy.get("acted_once", false)),
 			"poison": int(enemy.get("poison", 0)),
 			"burn": int(enemy.get("burn", 0)),
+			"skill_cd": int(enemy.get("skill_cd", 0)),
 		})
 	var items: Array = []
 	for it in fs.items:
@@ -438,6 +439,7 @@ func from_dict(data: Dictionary) -> void:
 			"acted_once": bool(e.get("acted_once", false)),
 			"poison": int(e.get("poison", 0)),
 			"burn": int(e.get("burn", 0)),
+			"skill_cd": int(e.get("skill_cd", 0)),
 		})
 	for it in f.get("items", []):
 		fs.items.append({"id": String(it.get("id", "")), "pos": _vec(it.get("pos", [0, 0]))})
