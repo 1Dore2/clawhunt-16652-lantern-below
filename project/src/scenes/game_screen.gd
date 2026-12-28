@@ -21,6 +21,8 @@ var codex_index: int = 0
 var inventory_lines: Array = []
 var current_seed: int = 20261228
 var _event_cursor: int = 0
+var _history_recorded: bool = false
+var history_lines: Array = []
 
 const PAUSE_OPTIONS := ["继续", "保存进度", "返回标题"]
 
@@ -53,6 +55,7 @@ func start_new(seed_value: int) -> void:
 	gs.new_game(seed_value)
 	current_seed = seed_value
 	_event_cursor = 0
+	_history_recorded = false
 	overlay = "none"
 	world_view.bind(gs)
 	hud.bind(gs)
@@ -89,6 +92,9 @@ func apply_action(action: Dictionary) -> bool:
 	_consume_events()
 	if gs.state == "dead" or gs.state == "victory":
 		overlay = "result"
+		if not _history_recorded:
+			_history_recorded = true
+			RunHistory.append(gs)
 		_play("victory" if gs.state == "victory" else "defeat")
 	overlay_canvas.queue_redraw()
 	return ok
@@ -183,6 +189,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_codex_key(key)
 	elif overlay == "help":
 		_handle_help_key(key)
+	elif overlay == "stats":
+		_handle_stats_key(key)
 	get_viewport().set_input_as_handled()
 
 func _handle_play_key(key: int) -> void:
@@ -216,6 +224,10 @@ func _handle_play_key(key: int) -> void:
 		KEY_H, KEY_F1:
 			overlay = "help"
 			overlay_canvas.queue_redraw()
+		KEY_T:
+			history_lines = RunHistory.summary_lines(12)
+			overlay = "stats"
+			overlay_canvas.queue_redraw()
 		KEY_ESCAPE:
 			overlay = "pause"
 			pause_index = 0
@@ -234,6 +246,11 @@ func _handle_codex_key(key: int) -> void:
 
 func _handle_help_key(key: int) -> void:
 	if key == KEY_ESCAPE or key == KEY_H or key == KEY_F1:
+		overlay = "none"
+		overlay_canvas.queue_redraw()
+
+func _handle_stats_key(key: int) -> void:
+	if key == KEY_ESCAPE or key == KEY_T:
 		overlay = "none"
 		overlay_canvas.queue_redraw()
 
@@ -374,3 +391,15 @@ func draw_overlay(canvas: Control) -> void:
 			canvas.draw_string(font, Vector2(410, help_y), String(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#c7d0d0"))
 			help_y += 26.0
 		canvas.draw_string(font, Vector2(410, 500), "按 Esc / H 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))
+	elif overlay == "stats":
+		canvas.draw_rect(Rect2(360, 130, 560, 460), Color(0.05, 0.07, 0.09, 0.98))
+		canvas.draw_rect(Rect2(360, 130, 560, 460), Color(0.9, 0.93, 0.95, 0.2), false, 1.0)
+		canvas.draw_string(font, Vector2(390, 170), "战绩（最近 %d 局）" % history_lines.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#f0f4f2"))
+		var sy := 210.0
+		if history_lines.is_empty():
+			canvas.draw_string(font, Vector2(400, sy), "（还没有记录。打完一局会自动记下。）", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#93a1a1"))
+			sy += 26.0
+		for line in history_lines:
+			canvas.draw_string(font, Vector2(400, sy), String(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#c7d0d0"))
+			sy += 22.0
+		canvas.draw_string(font, Vector2(390, 570), "按 Esc / T 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))

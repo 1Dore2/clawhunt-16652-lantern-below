@@ -150,5 +150,5 @@ func _draw_message_log() -> void:
 
 func _draw_bottom_bar() -> void:
 	var font := UiFonts.sans()
-	var hint := hint_text if hint_text != "" else "WASD/方向键 移动 · 空格 等待 · E 交谈 · 1-4 技能 · I 背包 · C 残卷 · H 帮助 · Esc 菜单"
+	var hint := hint_text if hint_text != "" else "WASD/方向键 移动 · 空格 等待 · E 交谈 · 1-4 技能 · I 背包 · C 残卷 · H 帮助 · T 战绩 · Esc 菜单"
 	draw_string(font, Vector2(20, 710), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, MUTED)
