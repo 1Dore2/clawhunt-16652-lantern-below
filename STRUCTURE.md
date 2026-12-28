@@ -14,7 +14,7 @@
 
 ## 2. trajectory 各文件字段
 
-### 2.1 `align.csv`（合并，446 行数据 + 表头）
+### 2.1 `align.csv`（合并，386 行数据 + 表头）
 
 `trajectory, t_ms, frame, input_event, state_snapshot, scene_id, commit`
 

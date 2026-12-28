@@ -3,8 +3,8 @@
 「B3 可运行游戏工程 · 独立中型项目 · 专家」任务交付：一套**原创 Godot 4 工程** + 时间对齐的**游玩轨迹** + 逐版本场景定位的**试玩评审**。
 
 - 引擎：Godot 4.3（GDScript，无外部插件）
-- 规模：6 层地图 + 深井无尽层（程序生成）/ 32 敌人 / 28 物品 / 4 技能 / 48 条残卷 / 10 种敌人技能 / 18 任务 / 22 成就 / 20 事件 / 12 灯愿；GDScript 5,579 行（wc -l，50 个 .gd）
-- 版本历史：`project/` 所在仓库 ≥40 commit，tag `v0.1`–`v1.0` + `v1.1.0`–`v1.1.2`（共 10 个，见 `git tag`）
+- 规模：6 层地图 + 深井无尽层（程序生成）/ 32 敌人 / 28 物品 / 4 技能 / 48 条残卷 / 10 种敌人技能 / 18 任务 / 22 成就 / 20 事件 / 12 灯愿；GDScript 5,587 行（wc -l，50 个 .gd）
+- 版本历史：`project/` 所在仓库 ≥40 commit，tag `v0.1`–`v1.0` + `v1.1.0`–`v1.1.3`（共 11 个，见 `git tag`）
 
 ## 快速开始（最快 3 条命令）
 
@@ -55,11 +55,12 @@ godot --headless --path project --script res://tests/run_tests.gd
 ```bat
 godot --headless --path project/ --quit
 godot --headless --path project --script res://tests/run_tests.gd      :: TESTS passed=268 failed=0
-python verify/check_align.py trajectory/align.csv                      :: OK: 446 rows ...
+python verify/check_align.py trajectory/align.csv                      :: OK: 386 rows ...
+godot --headless --path project --script res://tools/replay_verify.gd -- "%CD%/trajectory/traj-0001"  :: REPLAY OK: 220 frames, 0 mismatch
 python verify/check_review_refs.py review/ project/                    :: OK: 11 records ...
 python verify/check_sources.py SOURCES.md project/                     :: OK: ...
 git -C project log --oneline | wc -l                                   :: >= 40 (仓库根即 .git)
-git -C project tag                                                     :: v0.1 ... v1.1.2（10 个）
+git -C project tag                                                     :: v0.1 ... v1.1.3（11 个）
 ```
 
 > 说明：仓库根目录就是 `16652/` 这一层，`.git` 在仓库根；`git -C project ...` 同样可用。

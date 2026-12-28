@@ -1,5 +1,11 @@
 # CHANGELOG — 16652 Lantern Below
 
+## v1.1.3 — 2026-12-28（交付数据复核）
+
+- 轨迹在 0609228 重新录制（seed 101 / 202，220 / 166 帧）：`tools/replay_verify.gd` 两条轨迹均 0 mismatch；合并 align 386 行
+- `AutoplayRunner` 写入 `input.jsonl` frame 0 `start` 行，与 STRUCTURE/check_align 的 1:1 约定一致
+- 文档数字口径对齐：gdd 敌人数（32 定义 / 6 层用到 15）、README tag 与行数、SOURCES Godot 4.3.stable；check_review_refs 删除未实现校验的描述
+
 ## v1.1.0 — 2026-12-28（v1.0.0 之后的扩展：5,539 行 GDScript (wc -l, @584d833)）
 
 - 深井：程序生成的无尽层（floor 7+，`MapGenerator`）+ 击败 boss 后按 C 继续下潜

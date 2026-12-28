@@ -1,13 +1,13 @@
 {
-  "commit": "4d1e916",
+  "commit": "0609228",
   "final_floor": 4,
   "final_state": "dead",
   "fps": 30,
-  "gold": 92,
+  "gold": 48,
   "hp": 0,
-  "kills": 29,
-  "level": 5,
+  "kills": 21,
+  "level": 4,
   "seed": 202,
-  "steps": 238,
-  "turn": 235
+  "steps": 165,
+  "turn": 162
 }
