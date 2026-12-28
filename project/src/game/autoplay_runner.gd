@@ -93,7 +93,7 @@ func _event_label(action: Dictionary) -> String:
 	match String(action.get("type", "")):
 		"move":
 			var dir: Vector2i = action.get("dir", Vector2i.ZERO)
-			return "move(%d,%d)" % [dir.x, dir.y]
+			return "move(%d/%d)" % [dir.x, dir.y]
 		"skill":
 			return "skill:%s" % String(action.get("id", ""))
 		"use_item":
