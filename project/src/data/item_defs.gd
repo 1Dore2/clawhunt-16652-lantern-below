@@ -116,7 +116,7 @@ static func roll_drop(floor_index: int, rng: GameRng) -> String:
 	var common: Array = ["potion_small", "potion_small", "energy_cell", "smoke_bomb"]
 	var rare: Array = ["potion_large", "fire_flask", "scroll_reveal", "weapon_shard", "shield_plate"]
 	var epic: Array = ["lantern_oil", "heart_lantern"]
-	var roll := rng.randf()
+	var roll := rng.next_float()
 	if floor_index >= 4 and roll < 0.18:
 		return String(rng.pick(epic))
 	if floor_index >= 2 and roll < 0.45:

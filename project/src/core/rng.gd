@@ -21,7 +21,7 @@ func next_u32() -> int:
 	_state = x & 0xFFFFFFFF
 	return _state
 
-func randf() -> float:
+func next_float() -> float:
 	return float(next_u32() & 0xFFFFFF) / float(0x1000000)
 
 func rand_int(low: int, high: int) -> int:
@@ -37,7 +37,7 @@ func pick(items: Array) -> Variant:
 	return items[rand_int(0, items.size() - 1)]
 
 func chance(percent: float) -> bool:
-	return randf() * 100.0 < percent
+	return next_float() * 100.0 < percent
 
 func shuffle(items: Array) -> void:
 	for i in range(items.size() - 1, 0, -1):
