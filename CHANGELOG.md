@@ -1,0 +1,40 @@
+# CHANGELOG — 16652 Lantern Below
+
+## v1.0.0 — 2026-12-28（交付）
+
+- 可运行游戏工程 `project/`（Godot 4.3）：6 层地图、15 敌人、16 物品、4 技能、18+6 条残卷、任务、成就、事件、灯愿、存档、程序合成音效、HUD/标题/结算/背包/残卷/帮助界面
+- 单元测试 223 断言（`project/tests/run_tests.gd`）
+- 自动试玩 bot + 录制器：windowed `--fixed-fps 30` 出帧 → `trajectory/traj-0001`、`traj-0002`（video + input/state/align）
+- 试玩评审 6 条 + 缺陷 5 条（`review/`）
+- 校验脚本 `verify/check_align.py`、`check_review_refs.py`、`check_sources.py`
+- 文档：README / STRUCTURE / SOURCES / AVAILABILITY / design/gdd.md
+- 版本：tag v0.1 → v0.6（开发里程碑）→ v1.0（交付）
+
+## v0.6.0 — 事件与灯愿
+
+- `EventData` 8 条楼层事件 + `EventSystem`（每 18 floor_turn）
+- `BlessingData` 6 条灯愿 + `BlessingSystem`（清层下楼时授予）
+- `AudioSynth` 程序合成 13 种音效；`SaveManager` JSON 存档
+
+## v0.5.0 — 状态/生成/任务/残卷/成就
+
+- `StatusSystem`（毒 2 / 灼烧 3）、`SpawnerSystem`（每 15 floor_turn）
+- `QuestData`/`QuestSystem`、`AchievementData`/`AchievementSystem`、`CodexSystem`
+- 212 断言测试
+
+## v0.4.0 — 自动试玩与修复
+
+- `AutoplayBot` + `AutoplayRunner`（截图 + input/state/align）
+- 修复：RNG 撞全局 randf（确定性）、第 2 层不连通
+
+## v0.3.0 — 界面
+
+- HUD、标题/设置、GameScreen（暂停/背包/残卷/帮助/结算）、WorldView、6 个 level 场景
+
+## v0.2.0 — 规则层
+
+- `GameState`、`CombatSystem`、`AiSystem`（8 种 AI 模式）
+
+## v0.1.0 — 数据与核心
+
+- 常量、RNG、网格、6 层地图、敌人/物品/技能/对话/残卷数据表
