@@ -74,6 +74,7 @@ func _draw() -> void:
 	_draw_player(origin)
 	_draw_flashes(origin)
 	_draw_floaters(origin)
+	_draw_minimap(fs, origin)
 
 func _draw_tiles(fs: FloorState, palette: Dictionary, origin: Vector2) -> void:
 	var font := ThemeDB.fallback_font
@@ -178,3 +179,37 @@ func _draw_floaters(origin: Vector2) -> void:
 		var life: float = clampf(float(f.get("life", 0.0)) / 0.7, 0.0, 1.0)
 		var col: Color = f.get("color", Color.WHITE)
 		draw_string(font, pos, String(f.get("text", "")), HORIZONTAL_ALIGNMENT_CENTER, -1, int(f.get("size", 15)), Color(col, life))
+
+func _draw_minimap(fs: FloorState, origin: Vector2) -> void:
+	## Tiny 4 px-per-tile overview in the top-right corner of the map area.
+	var cell := 4.0
+	var map_w: float = float(fs.width) * cell
+	var map_h: float = float(fs.height) * cell
+	var base := origin + Vector2(float(fs.width) * TS - map_w - 6.0, 6.0)
+	draw_rect(Rect2(base - Vector2(3, 3), Vector2(map_w + 6, map_h + 6)), Color(0, 0, 0, 0.55))
+	for y in fs.height:
+		for x in fs.width:
+			var pos := Vector2i(x, y)
+			var tile: int = fs.tile_at(pos)
+			if tile == GameConst.TILE_WALL:
+				continue
+			var col := Color(0.45, 0.55, 0.55, 0.55)
+			if tile == GameConst.TILE_STAIR:
+				col = Color("#7fe8d0")
+			elif tile == GameConst.TILE_LANTERN:
+				col = Color("#ffd166")
+			elif tile == GameConst.TILE_SPIKE:
+				col = Color(0.9, 0.4, 0.35, 0.7)
+			elif tile == GameConst.TILE_WATER:
+				col = Color(0.2, 0.5, 0.7, 0.7)
+			draw_rect(Rect2(base + Vector2(x * cell, y * cell), Vector2(cell, cell)), col)
+	for enemy in fs.enemies:
+		var epos: Vector2i = enemy.get("pos", Vector2i.ZERO)
+		draw_rect(Rect2(base + Vector2(epos.x * cell, epos.y * cell), Vector2(cell, cell)), Color("#ff6b6b"))
+	if not fs.npc.is_empty():
+		var npos: Vector2i = fs.npc.get("pos", Vector2i.ZERO)
+		draw_rect(Rect2(base + Vector2(npos.x * cell, npos.y * cell), Vector2(cell, cell)), Color("#ffd166"))
+	for it in fs.items:
+		var ipos: Vector2i = it.get("pos", Vector2i.ZERO)
+		draw_rect(Rect2(base + Vector2(ipos.x * cell, ipos.y * cell), Vector2(cell, cell)), Color("#7fe8a0"))
+	draw_rect(Rect2(base + Vector2(gs.player_pos.x * cell, gs.player_pos.y * cell), Vector2(cell, cell)), Color("#fff3c4"))
