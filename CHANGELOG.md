@@ -1,5 +1,9 @@
 # CHANGELOG — 16652 Lantern Below
 
+## v1.1.4-docs（2026-12-28）
+
+- README 的 tag 范围/数量更新为 v0.1–v1.0 + v1.1.0–v1.1.4（12 个）；review/README 字段清单补 trajectory_id
+
 ## v1.1.4 — 2026-12-28（评审锚点复核）
 
 - `review/reviews.jsonl` 增加 `trajectory_id`，6 条评审的 frame / t_ms 重锚到 0609228 录制代码重录的轨迹（traj-0001 / traj-0002）；修正 r-004（镜偶 reach 4 格）、r-005（进入第四层 hp 37）两处描述

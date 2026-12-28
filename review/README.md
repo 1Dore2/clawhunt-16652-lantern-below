@@ -2,7 +2,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `reviews.jsonl` | 6 条内部试玩评审（字段：review_id / reviewer_id / commit / scene_id / frame / t_ms / rating / verdict / text） |
+| `reviews.jsonl` | 6 条内部试玩评审（字段：review_id / reviewer_id / commit / trajectory_id / scene_id / frame / t_ms / rating / verdict / text） |
 | `bugs.jsonl` | 5 条缺陷：3 条已修复（带 fix_commit），2 条已知未修（如实标 fixed=false） |
 
 说明：
