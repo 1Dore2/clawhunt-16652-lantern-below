@@ -23,6 +23,8 @@ var current_seed: int = 20261228
 var _event_cursor: int = 0
 var _history_recorded: bool = false
 var history_lines: Array = []
+var bestiary_ids: Array = []
+var bestiary_index: int = 0
 
 const PAUSE_OPTIONS := ["继续", "保存进度", "返回标题"]
 
@@ -191,6 +193,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_help_key(key)
 	elif overlay == "stats":
 		_handle_stats_key(key)
+	elif overlay == "bestiary":
+		_handle_bestiary_key(key)
 	get_viewport().set_input_as_handled()
 
 func _handle_play_key(key: int) -> void:
@@ -228,6 +232,11 @@ func _handle_play_key(key: int) -> void:
 			history_lines = RunHistory.summary_lines(12)
 			overlay = "stats"
 			overlay_canvas.queue_redraw()
+		KEY_B:
+			bestiary_ids = EnemyTypes.ids()
+			bestiary_index = 0
+			overlay = "bestiary"
+			overlay_canvas.queue_redraw()
 		KEY_ESCAPE:
 			overlay = "pause"
 			pause_index = 0
@@ -253,6 +262,20 @@ func _handle_stats_key(key: int) -> void:
 	if key == KEY_ESCAPE or key == KEY_T:
 		overlay = "none"
 		overlay_canvas.queue_redraw()
+
+func _handle_bestiary_key(key: int) -> void:
+	var total: int = bestiary_ids.size()
+	if total <= 0:
+		overlay = "none"
+		return
+	match key:
+		KEY_ESCAPE, KEY_B:
+			overlay = "none"
+		KEY_W, KEY_UP:
+			bestiary_index = (bestiary_index - 1 + total) % total
+		KEY_S, KEY_DOWN:
+			bestiary_index = (bestiary_index + 1) % total
+	overlay_canvas.queue_redraw()
 
 func _open_inventory() -> void:
 	inventory_lines = []
@@ -403,3 +426,19 @@ func draw_overlay(canvas: Control) -> void:
 			canvas.draw_string(font, Vector2(400, sy), String(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#c7d0d0"))
 			sy += 22.0
 		canvas.draw_string(font, Vector2(390, 570), "按 Esc / T 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))
+	elif overlay == "bestiary":
+		canvas.draw_rect(Rect2(300, 96, 680, 540), Color(0.05, 0.07, 0.09, 0.98))
+		canvas.draw_rect(Rect2(300, 96, 680, 540), Color(0.9, 0.93, 0.95, 0.2), false, 1.0)
+		if bestiary_ids.is_empty():
+			bestiary_ids = EnemyTypes.ids()
+		var enemy_id: String = String(bestiary_ids[clampi(bestiary_index, 0, bestiary_ids.size() - 1)])
+		var type_def: Dictionary = EnemyTypes.get_type(enemy_id)
+		var entry: Dictionary = BestiaryData.get_entry(enemy_id)
+		canvas.draw_string(font, Vector2(330, 136), "图鉴  %d / %d" % [bestiary_index + 1, bestiary_ids.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#93a1a1"))
+		canvas.draw_string(font, Vector2(330, 180), String(type_def.get("name", enemy_id)), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(EnemyTypes.color(enemy_id)))
+		canvas.draw_string(font, Vector2(330, 216), "HP %d  攻 %d  防 %d  速 %d  经验 %d" % [int(type_def.get("hp", 0)), int(type_def.get("atk", 0)), int(type_def.get("def", 0)), int(type_def.get("speed", 1)), int(type_def.get("xp", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c7d0d0"))
+		canvas.draw_multiline_string(font, Vector2(330, 252), String(type_def.get("desc", "")), HORIZONTAL_ALIGNMENT_LEFT, 620, 16, -1, Color("#f0f4f2"))
+		canvas.draw_string(font, Vector2(330, 320), "弱点：" + String(entry.get("weakness", "—")), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#ffd166"))
+		canvas.draw_string(font, Vector2(330, 350), "打法：" + String(entry.get("tip", "—")), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c7d0d0"))
+		canvas.draw_multiline_string(font, Vector2(330, 386), String(entry.get("lore", "")), HORIZONTAL_ALIGNMENT_LEFT, 620, 14, -1, Color("#93a1a1"))
+		canvas.draw_string(font, Vector2(330, 610), "W/S 翻页 · Esc / B 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))
