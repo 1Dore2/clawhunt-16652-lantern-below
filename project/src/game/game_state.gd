@@ -75,6 +75,7 @@ func load_floor(index: int) -> void:
 	add_event({"type": "floor", "index": index, "scene_id": floor_state.scene_id})
 	for line in DialogueData.floor_intro(index):
 		add_message(String(line))
+	CodexSystem.unlock_for_floor(self, index)
 
 func perform(action: Dictionary) -> bool:
 	if state != "playing":
@@ -232,11 +233,16 @@ func _advance_world() -> void:
 			cooldowns[id] = remaining
 	if turn % GameConst.ENERGY_REGEN_EVERY_TURNS == 0:
 		energy = mini(max_energy, energy + 1)
+	StatusSystem.tick_all(self)
+	if state != "playing":
+		return
 	AiSystem.run_enemy_phase(self)
 	if extra_enemy_turn and state == "playing":
 		extra_enemy_turn = false
 		AiSystem.run_enemy_phase(self)
 	shield = 0
+	if state == "playing":
+		SpawnerSystem.tick(self)
 
 func stair_unlocked() -> bool:
 	return floor_state.enemies.size() == 0 and floor_state.stair_pos.x >= 0
@@ -296,6 +302,8 @@ func to_dict() -> Dictionary:
 			"stun": int(enemy.get("stun", 0)),
 			"turns_alive": int(enemy.get("turns_alive", 0)),
 			"acted_once": bool(enemy.get("acted_once", false)),
+			"poison": int(enemy.get("poison", 0)),
+			"burn": int(enemy.get("burn", 0)),
 		})
 	var items: Array = []
 	for it in fs.items:
@@ -416,6 +424,8 @@ func from_dict(data: Dictionary) -> void:
 			"stun": int(e.get("stun", 0)),
 			"turns_alive": int(e.get("turns_alive", 0)),
 			"acted_once": bool(e.get("acted_once", false)),
+			"poison": int(e.get("poison", 0)),
+			"burn": int(e.get("burn", 0)),
 		})
 	for it in f.get("items", []):
 		fs.items.append({"id": String(it.get("id", "")), "pos": _vec(it.get("pos", [0, 0]))})

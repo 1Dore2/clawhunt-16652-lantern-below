@@ -167,6 +167,8 @@ static func use_item(gs, item_id: String) -> bool:
 					targets.append(enemy)
 			for enemy in targets:
 				damage_enemy(gs, enemy, amount, "item")
+				if gs.floor_state.enemies.has(enemy):
+					StatusSystem.apply_burn(enemy, 2)
 		"reveal":
 			gs.floor_state.revealed = true
 		_:

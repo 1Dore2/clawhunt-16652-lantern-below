@@ -13,12 +13,16 @@ func next_action() -> Dictionary:
 	if gs == null or gs.state != "playing":
 		return {"type": "wait"}
 	var adjacent: Array = []
+	var neighbours8: Array = []
 	for enemy in gs.floor_state.enemies:
-		if GameGrid.chebyshev(enemy.get("pos", Vector2i.ZERO), gs.player_pos) <= 1:
+		var enemy_pos: Vector2i = enemy.get("pos", Vector2i.ZERO)
+		if GameGrid.chebyshev(enemy_pos, gs.player_pos) <= 1:
+			neighbours8.append(enemy)
+		if GameGrid.manhattan(enemy_pos, gs.player_pos) <= 1:
 			adjacent.append(enemy)
+	if not neighbours8.is_empty() and _can_skill("burst") and (neighbours8.size() >= 2 or gs.hp * 2 < gs.max_hp):
+		return {"type": "skill", "id": "burst"}
 	if not adjacent.is_empty():
-		if _can_skill("burst") and (adjacent.size() >= 2 or gs.hp * 2 < gs.max_hp):
-			return {"type": "skill", "id": "burst"}
 		if gs.hp * 3 < gs.max_hp and _can_skill("ward"):
 			return {"type": "skill", "id": "ward"}
 		var target: Dictionary = adjacent[0]
