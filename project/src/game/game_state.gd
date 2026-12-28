@@ -253,6 +253,15 @@ func stair_unlocked() -> bool:
 func enemies_alive() -> int:
 	return floor_state.enemies.size()
 
+func continue_deep() -> bool:
+	## After beating the boss the player may keep going into procedural floors 7+.
+	if state != "victory":
+		return false
+	state = "playing"
+	load_floor(floor_index + 1)
+	add_message("你提着灯，继续往更深处走。")
+	return true
+
 func add_message(text: String) -> void:
 	messages.append(text)
 	if messages.size() > GameConst.MAX_MESSAGES:

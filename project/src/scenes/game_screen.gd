@@ -290,6 +290,13 @@ func _use_inventory_index(index: int) -> void:
 func _handle_result_key(key: int) -> void:
 	if key == KEY_R:
 		restart_requested.emit(current_seed + 1)
+	elif key == KEY_C and gs.state == "victory" and gs.floor_index == GameConst.FLOOR_COUNT:
+		if gs.continue_deep():
+			overlay = "none"
+			world_view.bind(gs)
+			hud.bind(gs)
+			_consume_events()
+			overlay_canvas.queue_redraw()
 	elif key == KEY_ESCAPE:
 		exit_to_title.emit()
 
@@ -332,6 +339,8 @@ func draw_overlay(canvas: Control) -> void:
 		canvas.draw_string(font, Vector2(430, 300), stats, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#f0f4f2"))
 		canvas.draw_string(font, Vector2(430, 334), "层数 %d / %d　受伤总计 %d" % [gs.floor_index, GameConst.FLOOR_COUNT, int(gs.stats.get("damage_dealt", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#93a1a1"))
 		canvas.draw_string(font, Vector2(430, 440), "R 重新开始　　Esc 返回标题", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#93a1a1"))
+		if won and gs.floor_index == GameConst.FLOOR_COUNT:
+			canvas.draw_string(font, Vector2(430, 474), "C 继续下潜（深井 · 无尽层）", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#ffd166"))
 	elif overlay == "codex":
 		var entries: Array = LoreData.all()
 		canvas.draw_rect(Rect2(300, 96, 680, 540), Color(0.05, 0.07, 0.09, 0.98))

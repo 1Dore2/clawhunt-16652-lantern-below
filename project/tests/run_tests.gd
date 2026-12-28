@@ -35,6 +35,7 @@ func _init() -> void:
 	_test_events_blessings()
 	_test_save_roundtrip()
 	_test_determinism()
+	_test_deep_floors()
 	print("TESTS passed=%d failed=%d" % [_passed, _failed])
 	quit(1 if _failed > 0 else 0)
 
@@ -385,3 +386,34 @@ func _test_determinism() -> void:
 	check(not diverged, "two runs with the same seed stay identical")
 	eq(gs1.turn, gs2.turn, "turn count equal")
 	eq(gs1.hp, gs2.hp, "hp equal")
+
+func _test_deep_floors() -> void:
+	var def: Dictionary = MapGenerator.floor_def(7, GameRng.new(4242))
+	eq(int(def.get("index", 0)), 7, "deep floor index")
+	eq(String(def.get("scene_id", "")), "level_07", "deep floor scene id")
+	eq(def.get("map", []).size(), 14, "deep floor rows")
+	var rows: Array = def.get("map", [])
+	var has_start := false
+	var has_stair := false
+	var legend: Dictionary = def.get("legend", {})
+	for row in rows:
+		eq(String(row).length(), 25, "deep floor row width")
+		if String(row).contains("P"):
+			has_start = true
+		if String(row).contains(">"):
+			has_stair = true
+	check(has_start, "deep floor has a start")
+	check(has_stair, "deep floor has a stair")
+	check(legend.size() >= 1, "deep floor has an enemy legend")
+	var fs: FloorState = FloorBuilder.build(7, GameRng.new(4242))
+	eq(fs.index, 7, "deep FloorState index")
+	eq(fs.scene_id, "level_07", "deep FloorState scene")
+	check(fs.enemies.size() >= 1, "deep floor has enemies")
+	check(fs.stair_pos.x >= 0, "deep floor tick stair")
+	var gs := _fresh_state()
+	gs.state = "victory"
+	gs.floor_index = 6
+	check(gs.continue_deep(), "continue_deep allowed after victory")
+	eq(gs.state, "playing", "continue_deep resumes playing")
+	eq(gs.floor_index, 7, "continue_deep goes to floor 7")
+	check(not gs.continue_deep(), "continue_deep refused unless victory")

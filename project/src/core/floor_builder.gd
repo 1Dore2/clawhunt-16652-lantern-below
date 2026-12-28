@@ -6,6 +6,8 @@ extends RefCounted
 
 static func build(index: int, rng: GameRng) -> FloorState:
 	var def: Dictionary = LevelData.get_floor(index)
+	if def.is_empty():
+		def = MapGenerator.floor_def(index, rng)
 	var floor_state := FloorState.new()
 	floor_state.index = index
 	floor_state.scene_id = String(def.get("scene_id", "level_%02d" % index))
