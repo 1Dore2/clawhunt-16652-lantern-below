@@ -35,7 +35,6 @@ godot --headless --path project --script res://tests/run_tests.gd
     scenes/                main.tscn + level_01..level_06.tscn
     tests/                 run_tests.gd 等（GDScript 单元测试）
     tools/                 autoplay_bot.gd 等
-    design/gdd.md          设计草案
   design/gdd.md            设计草案（副本/入口）
   trajectory/              游玩轨迹（video + input/state/align）
   review/                  试玩评审 + 缺陷
