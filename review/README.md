@@ -7,6 +7,6 @@
 
 说明：
 - 评审是**内部试玩（开发方）**，不是外部玩家；reviewer_id 用 internal-playtest-0x。
-- 每条都带 `commit`（对应 `project/` 的 git 提交）与 `scene_id`（对应 `project/scenes/level_0N.tscn`）；
-  `frame` / `t_ms` 对应 `trajectory/traj-0001`、`traj-0002` 的同一时刻。
-- 校验：`python verify/check_review_refs.py review/ project/`
+- 每条都带 `commit`（录制所用源码提交 0609228；轨迹数据提交为 206f6aa）与 `scene_id`（对应 `project/scenes/level_0N.tscn`）；
+  另有 `trajectory_id` + `frame` / `t_ms`，锚定到 `trajectory/<trajectory_id>/state.jsonl` 的同一帧快照（frame、t_ms、scene_id 与快照一致）。
+- 校验：`python verify/check_review_refs.py review/ project/`（同时校验 commit / scene 存在，以及 trajectory 的 frame / t_ms / scene_id 与快照一致）

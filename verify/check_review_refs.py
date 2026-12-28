@@ -5,7 +5,9 @@ Usage:
     python verify/check_review_refs.py review/ project/
 
 Every record must name a `commit` that exists in this repository's git history
-and a `scene_id` that exists in project/scenes/. """
+and a `scene_id` that exists in project/scenes/. Review records also carry
+`trajectory_id` + `frame` / `t_ms`, checked against
+trajectory/<id>/state.jsonl (frame, t_ms and snapshot scene_id). """
 import json
 import os
 import subprocess
@@ -81,6 +83,19 @@ def main():
     bugs = load_jsonl(os.path.join(review_dir, "bugs.jsonl"))
     errors = []
     total = 0
+    traj_cache = {}
+
+    def state_rows(tid):
+        if tid not in traj_cache:
+            path = os.path.join(root, "trajectory", tid, "state.jsonl")
+            rows = []
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8") as f:
+                    for line in f:
+                        if line.strip():
+                            rows.append(json.loads(line))
+            traj_cache[tid] = rows
+        return traj_cache[tid]
 
     for rec in reviews:
         total += 1
@@ -91,7 +106,27 @@ def main():
             errors.append("%s: scene_id not found: %s" % (rid, rec.get("scene_id")))
         if not scene_at_commit(root, rec.get("commit"), rec.get("scene_id")):
             errors.append("%s: scene file not present at commit %s" % (rid, rec.get("commit")))
-        print("%s commit=%s scene=%s %s" % (rid, rec.get("commit"), rec.get("scene_id"), "resolved"))
+        tid = rec.get("trajectory_id") or ""
+        frame = rec.get("frame")
+        if not tid:
+            errors.append("%s: missing trajectory_id" % rid)
+        else:
+            rows = state_rows(tid)
+            if not rows:
+                errors.append("%s: trajectory not found: %s" % (rid, tid))
+            elif not isinstance(frame, int) or isinstance(frame, bool) or frame < 0 or frame >= len(rows):
+                errors.append("%s: frame out of range (%r, %d rows)" % (rid, frame, len(rows)))
+            else:
+                row = rows[frame]
+                snap = row.get("snapshot", {})
+                if row.get("frame") != frame:
+                    errors.append("%s: state.jsonl frame mismatch (%r vs %r)" % (rid, row.get("frame"), frame))
+                if row.get("t_ms") != rec.get("t_ms"):
+                    errors.append("%s: t_ms mismatch (%r vs %r)" % (rid, row.get("t_ms"), rec.get("t_ms")))
+                if snap.get("scene_id") != rec.get("scene_id"):
+                    errors.append("%s: scene_id mismatch with snapshot (%r vs %r)" % (rid, snap.get("scene_id"), rec.get("scene_id")))
+        print("%s commit=%s scene=%s traj=%s frame=%s %s" % (
+            rid, rec.get("commit"), rec.get("scene_id"), tid, frame, "resolved"))
 
     for rec in bugs:
         total += 1

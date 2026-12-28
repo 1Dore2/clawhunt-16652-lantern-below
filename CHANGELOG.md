@@ -1,8 +1,13 @@
 # CHANGELOG — 16652 Lantern Below
 
+## v1.1.4 — 2026-12-28（评审锚点复核）
+
+- `review/reviews.jsonl` 增加 `trajectory_id`，6 条评审的 frame / t_ms 重锚到 0609228 录制代码重录的轨迹（traj-0001 / traj-0002）；修正 r-004（镜偶 reach 4 格）、r-005（进入第四层 hp 37）两处描述
+- `verify/check_review_refs.py` 新增校验：trajectory_id 存在、frame 在范围内、t_ms 与同帧快照一致、snapshot.scene_id 与 scene_id 一致
+
 ## v1.1.3 — 2026-12-28（交付数据复核）
 
-- 轨迹在 0609228 重新录制（seed 101 / 202，220 / 166 帧）：`tools/replay_verify.gd` 两条轨迹均 0 mismatch；合并 align 386 行
+- 用 0609228 的录制代码重录轨迹（数据提交 206f6aa；seed 101 / 202，220 / 166 帧）：`tools/replay_verify.gd` 两条轨迹均 0 mismatch；合并 align 386 行
 - `AutoplayRunner` 写入 `input.jsonl` frame 0 `start` 行，与 STRUCTURE/check_align 的 1:1 约定一致
 - 文档数字口径对齐：gdd 敌人数（32 定义 / 6 层用到 15）、README tag 与行数、SOURCES Godot 4.3.stable；check_review_refs 删除未实现校验的描述
 

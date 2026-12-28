@@ -50,7 +50,9 @@
 
 ### `reviews.jsonl`
 
-`review_id, reviewer_id, commit, scene_id, frame, t_ms, rating(1-5), verdict(pass|fail), text`
+`review_id, reviewer_id, commit, trajectory_id, scene_id, frame, t_ms, rating(1-5), verdict(pass|fail), text`
+
+`commit` 是录制所用源码提交；`trajectory_id` + `frame` / `t_ms` 锚定到 `trajectory/<trajectory_id>/state.jsonl` 的同一帧快照（frame、t_ms、snapshot.scene_id 必须一致，`verify/check_review_refs.py` 校验）。
 
 ### `bugs.jsonl`
 
