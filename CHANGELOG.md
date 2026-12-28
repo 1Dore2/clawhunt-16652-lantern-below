@@ -1,6 +1,6 @@
 # CHANGELOG — 16652 Lantern Below
 
-## v1.1.0 — 2026-12-28（v1.0.0 之后的扩展：5,077 行 GDScript）
+## v1.1.0 — 2026-12-28（v1.0.0 之后的扩展：5,579 行 GDScript (wc -l)）
 
 - 深井：程序生成的无尽层（floor 7+，`MapGenerator`）+ 击败 boss 后按 C 继续下潜
 - 敌人技能：10 种带冷却的特殊技能（`EnemySkillData` + `EnemySkillSystem`）+ AI 接入
@@ -12,7 +12,7 @@
 ## v1.0.0 — 2026-12-28（交付）
 
 - 可运行游戏工程 `project/`（Godot 4.3）：6 层地图、15 敌人、16 物品、4 技能、18+6 条残卷、任务、成就、事件、灯愿、存档、程序合成音效、HUD/标题/结算/背包/残卷/帮助界面
-- 单元测试 223 断言（`project/tests/run_tests.gd`）
+- 单元测试 268 断言（`project/tests/run_tests.gd`）
 - 自动试玩 bot + 录制器：windowed `--fixed-fps 30` 出帧 → `trajectory/traj-0001`、`traj-0002`（video + input/state/align）
 - 试玩评审 6 条 + 缺陷 5 条（`review/`）
 - 校验脚本 `verify/check_align.py`、`check_review_refs.py`、`check_sources.py`

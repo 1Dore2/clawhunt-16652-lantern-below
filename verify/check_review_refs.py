@@ -39,6 +39,19 @@ def git_has(root, commit):
         return None
 
 
+def scene_at_commit(root, commit, scene):
+    """True when project/scenes/<scene>.tscn exists at that commit."""
+    if not commit or not scene:
+        return False
+    try:
+        r = subprocess.run(["git", "-C", root, "cat-file", "-e",
+                            "%s:project/scenes/%s.tscn" % (commit, scene)],
+                           capture_output=True)
+        return r.returncode == 0
+    except Exception:
+        return False
+
+
 def load_jsonl(path):
     out = []
     if not os.path.exists(path):
@@ -78,6 +91,8 @@ def main():
             errors.append("%s: commit not found: %s" % (rid, rec.get("commit")))
         if rec.get("scene_id") not in scenes:
             errors.append("%s: scene_id not found: %s" % (rid, rec.get("scene_id")))
+        if not scene_at_commit(root, rec.get("commit"), rec.get("scene_id")):
+            errors.append("%s: scene file not present at commit %s" % (rid, rec.get("commit")))
         print("%s commit=%s scene=%s %s" % (rid, rec.get("commit"), rec.get("scene_id"), "resolved"))
 
     for rec in bugs:
@@ -87,6 +102,8 @@ def main():
             errors.append("%s: commit not found: %s" % (bid, rec.get("commit")))
         if rec.get("scene_id") not in scenes:
             errors.append("%s: scene_id not found: %s" % (bid, rec.get("scene_id")))
+        if not scene_at_commit(root, rec.get("commit"), rec.get("scene_id")):
+            errors.append("%s: scene file not present at commit %s" % (bid, rec.get("commit")))
         fc = rec.get("fix_commit") or ""
         if fc and not git_has(root, fc):
             errors.append("%s: fix_commit not found: %s" % (bid, fc))

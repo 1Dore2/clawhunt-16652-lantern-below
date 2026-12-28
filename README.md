@@ -3,10 +3,13 @@
 「B3 可运行游戏工程 · 独立中型项目 · 专家」任务交付：一套**原创 Godot 4 工程** + 时间对齐的**游玩轨迹** + 逐版本场景定位的**试玩评审**。
 
 - 引擎：Godot 4.3（GDScript，无外部插件）
-- 规模：6 层地图 / 15+ 敌人 / 16 物品 / 4 技能 / 18 条残卷 / 任务 / 成就 / 事件 / 灯愿
+- 规模：6 层地图 + 深井无尽层（程序生成）/ 32 敌人 / 28 物品 / 4 技能 / 48 条残卷 / 10 种敌人技能 / 18 任务 / 22 成就 / 20 事件 / 12 灯愿；GDScript 5,579 行（wc -l，50 个 .gd）
 - 版本历史：`project/` 所在仓库 ≥40 commit，tag `v0.1`–`v1.0`（见 `git log` / `git tag`）
 
 ## 快速开始（最快 3 条命令）
+
+> 首次 clone 已随仓库带 `project/.godot/global_script_class_cache.cfg`（Godot 类名缓存），可直接跑。
+> 若换 Godot 版本后出现 `Could not find type ...` 的 Parse Error：先执行一次 `godot --headless --path project --import` 重建缓存即可。
 
 ```bat
 :: 1) 运行（需要 Godot 4.3；免费开源：godotengine.org）
@@ -15,7 +18,7 @@ godot --path project/
 :: 2) 无头自检（退出码 0 即通过）
 godot --headless --path project/ --quit
 
-:: 3) 单元测试（223 条断言）
+:: 3) 单元测试（268 条断言）
 godot --headless --path project --script res://tests/run_tests.gd
 ```
 
@@ -52,7 +55,7 @@ godot --headless --path project --script res://tests/run_tests.gd
 
 ```bat
 godot --headless --path project/ --quit
-godot --headless --path project --script res://tests/run_tests.gd      :: TESTS passed=223 failed=0
+godot --headless --path project --script res://tests/run_tests.gd      :: TESTS passed=268 failed=0
 python verify/check_align.py trajectory/align.csv                      :: OK: 446 rows ...
 python verify/check_review_refs.py review/ project/                    :: OK: 11 records ...
 python verify/check_sources.py SOURCES.md project/                     :: OK: ...
