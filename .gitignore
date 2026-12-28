@@ -1,0 +1,8 @@
+# Godot 4 generated
+.godot/
+*.import
+*.translation
+
+# OS
+Thumbs.db
+.DS_Store
