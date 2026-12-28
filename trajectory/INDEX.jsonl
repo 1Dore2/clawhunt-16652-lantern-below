@@ -1,0 +1,2 @@
+{"trajectory_id": "traj-0001", "seed": 101, "commit": "4d1e916", "fps": 30, "frames": 207, "steps": 206, "final_state": "dead", "final_floor": 4, "kills": 22, "turn": 203, "duration_ms": 6867, "scene_first": "level_01", "scene_last": "level_04"}
+{"trajectory_id": "traj-0002", "seed": 202, "commit": "4d1e916", "fps": 30, "frames": 239, "steps": 238, "final_state": "dead", "final_floor": 4, "kills": 29, "turn": 235, "duration_ms": 7933, "scene_first": "level_01", "scene_last": "level_04"}
