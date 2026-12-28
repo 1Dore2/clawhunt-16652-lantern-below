@@ -28,8 +28,8 @@ func _init() -> void:
 	for line in FileAccess.get_file_as_string(dir.path_join("input.jsonl")).split("\n"):
 		if line.strip_edges() != "":
 			inputs.append(JSON.parse_string(line))
-	if stored.size() != inputs.size() + 1:
-		print("ERROR: state rows (%d) != input rows + 1 (%d)" % [stored.size(), inputs.size()])
+	if stored.size() != inputs.size():
+		print("ERROR: state rows (%d) != input rows (%d)" % [stored.size(), inputs.size()])
 		quit(1)
 		return
 
@@ -39,14 +39,21 @@ func _init() -> void:
 	if _canon(gs.snapshot()) != _canon(stored[0].get("snapshot", {})):
 		mismatches += 1
 		print("MISMATCH frame 0")
-	for i in inputs.size():
+	# input.jsonl frame 0 is the "start" marker; state.jsonl row i is the
+	# snapshot right after input row i, so replay continues from frame 1.
+	for i in range(1, inputs.size()):
 		var row: Dictionary = inputs[i]
 		gs.perform(_action_from(row.get("action", {})))
-		var want: Dictionary = stored[i + 1].get("snapshot", {})
-		if _canon(gs.snapshot()) != _canon(want):
+		var want: Dictionary = stored[i].get("snapshot", {})
+		var got := _canon(gs.snapshot())
+		var exp := _canon(want)
+		if got != exp:
 			mismatches += 1
 			if mismatches <= 5:
-				print("MISMATCH frame %d" % (i + 1))
+				print("MISMATCH frame %d" % i)
+			if mismatches == 1:
+				print("  got: ", got)
+				print("  exp: ", exp)
 	print("REPLAY %s: %d frames, %d mismatch" % ["OK" if mismatches == 0 else "FAILED", stored.size(), mismatches])
 	quit(0 if mismatches == 0 else 1)
 

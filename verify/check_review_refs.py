@@ -5,9 +5,7 @@ Usage:
     python verify/check_review_refs.py review/ project/
 
 Every record must name a `commit` that exists in this repository's git history
-and a `scene_id` that exists in project/scenes/. Records that also carry
-`trajectory_id` + `frame` are checked against trajectory/<id>/state.jsonl.
-"""
+and a `scene_id` that exists in project/scenes/. """
 import json
 import os
 import subprocess
