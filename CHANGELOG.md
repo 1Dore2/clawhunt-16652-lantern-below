@@ -1,5 +1,14 @@
 # CHANGELOG — 16652 Lantern Below
 
+## v1.1.0 — 2026-12-28（v1.0.0 之后的扩展：5,077 行 GDScript）
+
+- 深井：程序生成的无尽层（floor 7+，`MapGenerator`）+ 击败 boss 后按 C 继续下潜
+- 敌人技能：10 种带冷却的特殊技能（`EnemySkillData` + `EnemySkillSystem`）+ AI 接入
+- 内容扩容：敌人 15→32、物品 16→28、残卷 24→48、事件 8→20、灯愿 6→12、任务 9→18、成就 11→22、每个 NPC +4 句台词
+- 图鉴：`BestiaryData` 32 条 + 游戏内图鉴界面（B 键）
+- 战绩：`RunHistory`（user://lantern_below_history.jsonl）+ 战绩面板（T 键）
+- 小地图（WorldView 右上角）+ `tools/replay_verify.gd` 回放校验（4d1e916 上 207/239 帧 0 mismatch）
+
 ## v1.0.0 — 2026-12-28（交付）
 
 - 可运行游戏工程 `project/`（Godot 4.3）：6 层地图、15 敌人、16 物品、4 技能、18+6 条残卷、任务、成就、事件、灯愿、存档、程序合成音效、HUD/标题/结算/背包/残卷/帮助界面
