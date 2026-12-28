@@ -126,6 +126,14 @@ func _draw_right_panel() -> void:
 		line_parts.append("%s x%d" % [ItemDefs.display_name(item_id), int(counts[item_id])])
 	var summary: String = "、".join(line_parts) if not line_parts.is_empty() else "（空）"
 	draw_string(font, Vector2(x, y), summary, HORIZONTAL_ALIGNMENT_LEFT, 400, 13, MUTED)
+	y += 30.0
+	draw_line(Vector2(x, y), Vector2(x + 400, y), PANEL_LINE, 1.0)
+	y += 26.0
+	var objective: Dictionary = QuestSystem.next_objective(gs)
+	if not objective.is_empty():
+		draw_string(font, Vector2(x, y), "目标：%s（%d / %d）" % [String(objective.get("title", "")), int(objective.get("current", 0)), int(objective.get("target", 1))], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, ACCENT)
+		y += 22.0
+	draw_string(font, Vector2(x, y), "残卷 %d / %d    成就 %d / %d" % [CodexSystem.found_count(gs), LoreData.count(), AchievementSystem.unlocked(gs).size(), AchievementData.all().size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, MUTED)
 
 func _draw_message_log() -> void:
 	var font := UiFonts.sans()
@@ -142,5 +150,5 @@ func _draw_message_log() -> void:
 
 func _draw_bottom_bar() -> void:
 	var font := UiFonts.sans()
-	var hint := hint_text if hint_text != "" else "WASD/方向键 移动 · 空格 等待 · E 交谈 · 1-4 技能 · I 背包 · Esc 菜单"
-	draw_string(font, Vector2(20, 712), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, MUTED)
+	var hint := hint_text if hint_text != "" else "WASD/方向键 移动 · 空格 等待 · E 交谈 · 1-4 技能 · I 背包 · C 残卷 · H 帮助 · Esc 菜单"
+	draw_string(font, Vector2(20, 710), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, MUTED)

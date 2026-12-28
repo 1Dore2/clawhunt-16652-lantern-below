@@ -17,6 +17,7 @@ var audio: AudioSynth
 var overlay_canvas: Control
 var overlay: String = "none"
 var pause_index: int = 0
+var codex_index: int = 0
 var inventory_lines: Array = []
 var current_seed: int = 20261228
 var _event_cursor: int = 0
@@ -168,6 +169,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_inventory_key(key)
 	elif overlay == "result":
 		_handle_result_key(key)
+	elif overlay == "codex":
+		_handle_codex_key(key)
+	elif overlay == "help":
+		_handle_help_key(key)
 	get_viewport().set_input_as_handled()
 
 func _handle_play_key(key: int) -> void:
@@ -194,10 +199,33 @@ func _handle_play_key(key: int) -> void:
 			apply_action({"type": "skill", "id": "flare"})
 		KEY_I:
 			_open_inventory()
+		KEY_C:
+			codex_index = 0
+			overlay = "codex"
+			overlay_canvas.queue_redraw()
+		KEY_H, KEY_F1:
+			overlay = "help"
+			overlay_canvas.queue_redraw()
 		KEY_ESCAPE:
 			overlay = "pause"
 			pause_index = 0
 			overlay_canvas.queue_redraw()
+
+func _handle_codex_key(key: int) -> void:
+	var total: int = LoreData.count()
+	match key:
+		KEY_ESCAPE, KEY_C:
+			overlay = "none"
+		KEY_W, KEY_UP:
+			codex_index = (codex_index - 1 + total) % total
+		KEY_S, KEY_DOWN:
+			codex_index = (codex_index + 1) % total
+	overlay_canvas.queue_redraw()
+
+func _handle_help_key(key: int) -> void:
+	if key == KEY_ESCAPE or key == KEY_H or key == KEY_F1:
+		overlay = "none"
+		overlay_canvas.queue_redraw()
 
 func _open_inventory() -> void:
 	inventory_lines = []
@@ -297,3 +325,33 @@ func draw_overlay(canvas: Control) -> void:
 		canvas.draw_string(font, Vector2(430, 300), stats, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#f0f4f2"))
 		canvas.draw_string(font, Vector2(430, 334), "层数 %d / %d　受伤总计 %d" % [gs.floor_index, GameConst.FLOOR_COUNT, int(gs.stats.get("damage_dealt", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#93a1a1"))
 		canvas.draw_string(font, Vector2(430, 440), "R 重新开始　　Esc 返回标题", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#93a1a1"))
+	elif overlay == "codex":
+		var entries: Array = LoreData.all()
+		canvas.draw_rect(Rect2(300, 96, 680, 540), Color(0.05, 0.07, 0.09, 0.98))
+		canvas.draw_rect(Rect2(300, 96, 680, 540), Color(0.9, 0.93, 0.95, 0.2), false, 1.0)
+		var found := CodexSystem.found_count(gs)
+		canvas.draw_string(font, Vector2(330, 132), "残卷  %d / %d" % [found, LoreData.count()], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#f0f4f2"))
+		var list_y := 176.0
+		var start_idx: int = maxi(0, codex_index - 4)
+		for i in range(start_idx, mini(entries.size(), start_idx + 9)):
+			var entry: Dictionary = entries[i]
+			var unlocked: bool = gs.lore_found.has(String(entry.get("id", "")))
+			var label := String(entry.get("title", "")) if unlocked else "？？？"
+			var col := Color("#ffd166") if i == codex_index else (Color("#c7d0d0") if unlocked else Color("#5c6a6a"))
+			canvas.draw_string(font, Vector2(330, list_y), ("▶ " if i == codex_index else "   ") + label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, col)
+			list_y += 22.0
+		var selected: Dictionary = entries[clampi(codex_index, 0, entries.size() - 1)]
+		var selected_unlocked: bool = gs.lore_found.has(String(selected.get("id", "")))
+		canvas.draw_string(font, Vector2(560, 190), String(selected.get("title", "")) if selected_unlocked else "尚未找到", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#f0f4f2"))
+		var body := String(selected.get("body", "")) if selected_unlocked else "继续往下走，这一卷会自己出现。"
+		canvas.draw_multiline_string(font, Vector2(560, 226), body, HORIZONTAL_ALIGNMENT_LEFT, 390, 15, -1, Color("#c7d0d0"))
+		canvas.draw_string(font, Vector2(330, 610), "W/S 翻看 · Esc / C 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))
+	elif overlay == "help":
+		canvas.draw_rect(Rect2(380, 150, 520, 400), Color(0.05, 0.07, 0.09, 0.98))
+		canvas.draw_rect(Rect2(380, 150, 520, 400), Color(0.9, 0.93, 0.95, 0.2), false, 1.0)
+		canvas.draw_string(font, Vector2(410, 194), "操作说明", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#f0f4f2"))
+		var help_y := 232.0
+		for line in DialogueData.help_lines():
+			canvas.draw_string(font, Vector2(410, help_y), String(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#c7d0d0"))
+			help_y += 26.0
+		canvas.draw_string(font, Vector2(410, 500), "按 Esc / H 关闭", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#93a1a1"))
