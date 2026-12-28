@@ -14,7 +14,32 @@ func _ready() -> void:
 	audio.name = "AudioSynth"
 	add_child(audio)
 	_apply_settings()
-	_show_title()
+	var autoplay := _parse_autoplay_args()
+	if autoplay.is_empty():
+		_show_title()
+	else:
+		_start_autoplay(autoplay)
+
+func _parse_autoplay_args() -> Dictionary:
+	var out: Dictionary = {}
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--autoplay-out="):
+			out["out"] = arg.trim_prefix("--autoplay-out=")
+		elif arg.begins_with("--autoplay-seed="):
+			out["seed"] = int(arg.trim_prefix("--autoplay-seed="))
+		elif arg.begins_with("--autoplay-steps="):
+			out["steps"] = int(arg.trim_prefix("--autoplay-steps="))
+		elif arg.begins_with("--autoplay-commit="):
+			out["commit"] = arg.trim_prefix("--autoplay-commit=")
+	return out
+
+func _start_autoplay(config: Dictionary) -> void:
+	var game := _make_game_screen()
+	game.start_new(int(config.get("seed", DEFAULT_SEED)))
+	var runner := AutoplayRunner.new()
+	runner.name = "AutoplayRunner"
+	add_child(runner)
+	runner.start(game, config)
 
 func _apply_settings() -> void:
 	audio.set_volume(int(settings.get("volume", 70)))
