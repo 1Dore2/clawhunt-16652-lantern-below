@@ -43,6 +43,18 @@ def git_has_commit(root, commit):
         return None
 
 
+def _event_label(action):
+    typ = action.get("type", "")
+    if typ == "move":
+        d = action.get("dir", [0, 0])
+        return "move(%d/%d)" % (int(d[0]), int(d[1]))
+    if typ == "skill":
+        return "skill:" + str(action.get("id", ""))
+    if typ == "use_item":
+        return "item:" + str(action.get("id", ""))
+    return typ
+
+
 def main():
     if len(sys.argv) < 2:
         print("usage: python verify/check_align.py <align.csv>")
@@ -89,6 +101,9 @@ def main():
             t = int(r["t_ms"])
             if t < prev:
                 errors.append("%s: t_ms not monotonic at frame %s" % (gname, r["frame"]))
+            expected_t = int(round(int(r["frame"]) * 1000.0 / 30.0))
+            if abs(t - expected_t) > 1:
+                errors.append("%s: t_ms != round(frame*1000/30) at frame %s" % (gname, r["frame"]))
             prev = t
             if not (r["input_event"] or "").strip():
                 errors.append("%s: empty input_event at frame %s" % (gname, r["frame"]))
@@ -120,6 +135,23 @@ def main():
             if obj.get("scene_id") != r["scene_id"]:
                 errors.append("%s: scene mismatch at (%s#%s)" % (gname, ref, lineno))
             commits.add(r["commit"])
+        # input.jsonl must line up with align rows 1:1 (frame 0 = start)
+        in_path = os.path.join(base, gname, "input.jsonl") if "trajectory" in cols else os.path.join(base, "input.jsonl")
+        if os.path.exists(in_path):
+            in_rows = [json.loads(l) for l in open(in_path, encoding="utf-8") if l.strip()]
+            if len(in_rows) != len(grows):
+                errors.append("%s: input.jsonl has %d rows, align has %d" % (gname, len(in_rows), len(grows)))
+            else:
+                for i, ir in enumerate(in_rows):
+                    label = _event_label(ir.get("action", {}))
+                    got = (grows[i].get("input_event") or "").strip()
+                    if i == 0 and label == "start":
+                        if got != "start":
+                            errors.append("%s: frame 0 input_event should be start" % gname)
+                    elif label != got:
+                        errors.append("%s: input_event mismatch at frame %s (%r vs %r)" % (gname, i, got, label))
+        else:
+            errors.append("%s: input.jsonl missing" % gname)
         total += len(grows)
 
     for c in commits:
